@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieMatch - Smart Movie Discovery Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-DLmh2IpL.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DTeYxncU.css">
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <header class="app-header">
+    <p class="eyebrow">No signup. No noise.</p>
+    <h1>MovieMatch</h1>
+    <p class="subtitle">Smart movie discovery for casual viewers who want faster decisions.</p>
+    <div class="search-wrap">
+      <label for="searchInput" class="search-label">Search movies</label>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Search by title, genre, or OTT platform"
+        autocomplete="off"
+      />
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="mainContent" class="content">
+      <section id="onboarding" class="panel onboarding">
+        <h2>Select At Least 3 Genres</h2>
+        <p>These picks shape your <strong>Suggestions For You</strong>. You can update selections later.</p>
+        <div id="genreList" class="genre-list"></div>
+        <button id="proceedBtn" class="btn-primary" disabled>Continue to Dashboard</button>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <section class="panel suggestions-panel">
+          <div class="section-head">
+            <h2>Suggestions For You</h2>
+            <p>Based only on your selected genres.</p>
+          </div>
+          <div id="suggestionsGrid" class="movie-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>All Movies</h2>
+            <p>Curated set from TMDB.</p>
+          </div>
+          <div id="allMoviesGrid" class="movie-grid"></div>
+        </section>
+      </section>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel side-section">
+        <h3>Wishlist</h3>
+        <ul id="wishlistList" class="side-list"></ul>
+      </section>
+      <section class="panel side-section">
+        <h3>Rating History</h3>
+        <ul id="ratingHistoryList" class="side-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <template id="movieCardTemplate">
+    <article class="movie-card" data-id="">
+      <div class="poster-wrap">
+        <img class="poster" src="" alt="" loading="lazy" />
+      </div>
+      <div class="movie-details">
+        <h4 class="movie-title"></h4>
+        <p class="meta genre"></p>
+        <p class="meta producer"></p>
+        <p class="meta ott"></p>
+        <p class="meta duration"></p>
+        <div class="rating" role="radiogroup" aria-label="Rate movie"></div>
+        <button class="wishlist-btn" type="button"></button>
+      </div>
+    </article>
+  </template>
+
+</body>
+</html>
